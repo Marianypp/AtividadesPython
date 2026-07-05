@@ -1,0 +1,50 @@
+saldo = 100.00 
+
+print("\n===== URICH BANK =====")
+print("1 - SALDO")
+print("2 - DEPÓSITO")
+print("3 - SAQUE")
+print("4 - SAIR")
+
+while True:
+    opcao = input("\nEscolha uma opção: ")
+
+    if opcao == "1":
+        print("============================")
+        print("SALDO")
+        print(f"\nSALDO ATUAL R$ {saldo:.2f}")
+
+    elif opcao == "2":
+        print("============================")
+        print("DEPÓSITO")
+        deposito = float(input("\nDigite o valor do depósito: R$ "))
+
+        if deposito > 0:
+            saldo += deposito
+            print(f"Depósito realizado com sucesso!")
+            print(f"SALDO ATUAL: R$ {saldo:.2f}")
+        else:
+            print("Valor inválido!")
+
+    elif opcao == "3":
+        print("============================")
+        print("SAQUE")
+        saque = float(input("\nDigite o valor do saque (somente múltiplos de 20,00 e 50,00): R$ "))
+
+        if saque %20 == 0 or saque %50 == 0:
+            saldo -= saque
+            print("Saque realizado com sucesso!")
+            print(f"NOVO SALDO: R$ {saldo:.2f}")
+        else:
+            print("Operação autorizada somente para valores múltiplos de 20,00 e 50,00.\nTente novamente")
+            
+
+    elif opcao == "4":
+        print("============================")
+        print("SAIR")
+        print("\nFINALIZANDO SISTEMA.\nAGRADECEMOS A PREFERÊNCIA!")
+        break
+
+    else:
+        print("============================")
+        print("\nOPÇÃO INVÁLIDA\nTENTE NOVAMENTE")
